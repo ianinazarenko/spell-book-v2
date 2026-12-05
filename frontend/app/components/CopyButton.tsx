@@ -1,4 +1,5 @@
 import { RiCheckLine, RiCloseLine, RiFileCopyLine } from '@remixicon/react';
+import clsx from 'clsx';
 import { useEffect,useRef, useState } from 'react';
 
 import buttonStyles from './ControlButton.module.css';
@@ -54,8 +55,14 @@ export default function CopyButton({
             medium: buttonStyles._medium,
         }[size] ?? buttonStyles._medium;
 
-    const classes =
-        `${buttonStyles.button} ${buttonStyles.buttonSecondary} ${styles.copyButton} ${statusClassName} ${sizeClass} ${equal ? buttonStyles._equal : ''}`.trim();
+    const classes = clsx(
+        buttonStyles.button,
+        buttonStyles.buttonSecondary,
+        styles.copyButton,
+        statusClassName,
+        sizeClass,
+        equal && buttonStyles._equal,
+    );
 
     // --- Handlers ---
     async function handleCopy() {

@@ -1,3 +1,5 @@
+import clsx from 'clsx';
+
 import { ESSEStatus } from '@/app/constants/sse';
 
 import s from './SSEConnectionStatus.module.css';
@@ -22,8 +24,8 @@ export default function SSEConnectionStatus({ status }: Props): React.ReactEleme
     }[status];
 
     return (
-        <div className={`${s.wrapper}`}>
-            <div className={`${s.status} ${classes}`}>{label}</div>
+        <div className={s.wrapper}>
+            <div className={clsx(s.status, classes)}>{label}</div>
         </div>
     );
 }

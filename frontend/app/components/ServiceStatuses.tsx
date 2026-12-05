@@ -11,7 +11,7 @@ interface Props {
 
 export default function ServiceStatuses({ connectionStatus }: Props) {
     return (
-        <div className={`${styles.row}`}>
+        <div className={styles.row}>
             <SSEConnectionStatus status={connectionStatus} />
             <NotificationsToggle />
         </div>

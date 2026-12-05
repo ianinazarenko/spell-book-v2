@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { HashLoader } from 'react-spinners';
 
 import { AnimatedCount } from './AnimatedCount';
@@ -21,7 +22,7 @@ export function CastStatus({
     const durVal = Math.round(duration / 1000);
     const percent = Math.floor((castCount / castTotal) * 100);
     const percentNum = percent / 100;
-    const sparklesClasses = `${styles.sparkles} ${isCasting ? styles._show : ''}`;
+    const sparklesClasses = clsx(styles.sparkles, isCasting && styles._show);
 
     const style = {
         ['--duration']: `${duration}ms`,
@@ -52,14 +53,14 @@ export function CastStatus({
                 </div>
             </div>
 
-            <div className={`${styles.percent} ${isCompleted ? styles._completed : ''}`}>
+            <div className={clsx(styles.percent, isCompleted && styles._completed)}>
                 <span
                     className={styles.percentInner}
                     style={style}
                 ></span>
             </div>
 
-            <div className={`${styles.info} ${isCasting ? styles._show : ''}`}>
+            <div className={clsx(styles.info, isCasting && styles._show)}>
                 <p>Spell is casting every {durVal} seconds...</p>
             </div>
         </>

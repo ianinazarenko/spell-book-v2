@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useEffect, useOptimistic, useRef, useState, useTransition } from 'react';
 
 import styles from './NewSpell.module.css';
@@ -58,13 +59,13 @@ export function NewSpell({ onAdd }: NewSpellProps) {
                 value={optimisticSpell}
                 ref={spellInputRef}
                 onChange={handleSpellChange}
-                className={`${styles.input} ${styles.inputMain}`}
+                className={clsx(styles.input, styles.inputMain)}
                 disabled={isPending}
             />
 
             <button
                 type='submit'
-                className={`${styles.btn} ${styles.btnPrimary}`}
+                className={clsx(styles.btn, styles.btnPrimary)}
                 disabled={isSubmitDisabled}
             >
                 {BTN_LABEL}

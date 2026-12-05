@@ -2,6 +2,7 @@ import type { SpellItem } from '@shared/spells/spells.types';
 import type { JSX } from 'react';
 
 import { RiMagicLine, RiStopCircleLine } from '@remixicon/react';
+import clsx from 'clsx';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -60,7 +61,7 @@ export function RitualControls({
     if (!isHydrated) {
         return (
             <div
-                className={`${styles.ctas} ${styles.ctasPlaceholder}`}
+                className={clsx(styles.ctas, styles.ctasPlaceholder)}
                 aria-hidden='true'
             />
         );
@@ -80,7 +81,7 @@ export function RitualControls({
     }
 
     return (
-        <div className={`${styles.container} ${styles.ctas} ${styles.ctasReady}`}>
+        <div className={clsx(styles.container, styles.ctas, styles.ctasReady)}>
             {/*<div>Progress...</div>*/}
 
             <div className={styles.percent}>
@@ -89,9 +90,13 @@ export function RitualControls({
                 {/*    style={style}*/}
                 {/*></span>*/}
             </div>
-            <div className={`${styles.row}`}>
+            <div className={styles.row}>
                 <button
-                    className={`${buttonStyles.button} ${buttonStyles.buttonPrimary} ${styles.castButton}`}
+                    className={clsx(
+                        buttonStyles.button,
+                        buttonStyles.buttonPrimary,
+                        styles.castButton,
+                    )}
                     onClick={isCasting ? onStop : onCast}
                     disabled={isCastDisabled}
                 >
@@ -122,7 +127,11 @@ export function RitualControls({
 
                 {/* TODO: open bottom sheet & pop-up */}
                 <button
-                    className={`${buttonStyles.button} ${buttonStyles.buttonSecondary} ${styles.moreButton}`}
+                    className={clsx(
+                        buttonStyles.button,
+                        buttonStyles.buttonSecondary,
+                        styles.moreButton,
+                    )}
                     onClick={onClickMore}
                 >
                     More

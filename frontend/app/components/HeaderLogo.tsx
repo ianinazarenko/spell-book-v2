@@ -1,4 +1,5 @@
 import { RiRefreshLine } from '@remixicon/react';
+import clsx from 'clsx';
 
 import buttonStyles from './ControlButton.module.css';
 import styles from './HeaderLogo.module.css';
@@ -14,7 +15,11 @@ export function HeaderLogo() {
             </h1>
 
             <button
-                className={`${buttonStyles.button} ${buttonStyles.buttonSecondary} ${buttonStyles._equal}`}
+                className={clsx(
+                    buttonStyles.button,
+                    buttonStyles.buttonSecondary,
+                    buttonStyles._equal,
+                )}
                 aria-label="Reload page"
                 onClick={handleRefreshPage}
             >

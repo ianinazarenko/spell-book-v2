@@ -1,6 +1,7 @@
 'use client';
 
 import { RiNotification4Line, RiNotificationOffLine } from '@remixicon/react';
+import clsx from 'clsx';
 
 import buttonStyles from '@/app/components/ControlButton.module.css';
 import styles from '@/app/components/NotificationsToggle.module.css';
@@ -17,9 +18,9 @@ export default function NotificationsToggle() {
     const btnTxt = isLoading ? 'Loading...' : isSubscribed ? ' Turn Off' : ' Turn On';
 
     return (
-        <div className={`${styles.row}`}>
+        <div className={styles.row}>
             <button
-                className={`${buttonStyles.button} ${buttonStyles.buttonSecondary}`}
+                className={clsx(buttonStyles.button, buttonStyles.buttonSecondary)}
                 onClick={isSubscribed ? unsubscribeFromPush : subscribeToPush}
             >
                 {!isLoading &&

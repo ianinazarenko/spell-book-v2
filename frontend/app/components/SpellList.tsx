@@ -1,6 +1,7 @@
 import type { SpellItem } from '@shared/spells/spells.types';
 
 import { RiDeleteBinLine } from '@remixicon/react';
+import clsx from 'clsx';
 
 import CopyButton from '@/app/components/CopyButton';
 
@@ -32,7 +33,7 @@ export function SpellList({ spells, onRemove }: SpellListProps) {
                             />
 
                             <button
-                                className={`${styles.iconWrap} ${buttonStyles.roundButtonSecondary}`}
+                                className={clsx(styles.iconWrap, buttonStyles.roundButtonSecondary)}
                                 onClick={() => onRemove(spell.id)}
                             >
                                 <RiDeleteBinLine size={18} />

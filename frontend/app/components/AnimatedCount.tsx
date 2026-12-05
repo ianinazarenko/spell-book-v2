@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import { useState } from 'react';
 
 import styles from '@/app/components/AnimatedCount.module.css';
@@ -11,8 +12,8 @@ export function AnimatedCount({ value }: IProps) {
     const [displayValue, setDisplayValue] = useState<number>(value);
     const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
-    const prevClasses = `${styles.digit} ${styles.previous} ${isAnimating ? styles._animating : ''}`;
-    const currentClasses = `${styles.digit} ${styles.current} ${isAnimating ? styles._animating : ''}`;
+    const prevClasses = clsx(styles.digit, styles.previous, isAnimating && styles._animating);
+    const currentClasses = clsx(styles.digit, styles.current, isAnimating && styles._animating);
 
     if (value !== displayValue) {
         setPrevValue(displayValue);
@@ -26,7 +27,7 @@ export function AnimatedCount({ value }: IProps) {
     }
 
     return (
-        <div className={`${styles.wrapper}`}>
+        <div className={styles.wrapper}>
             {prevValue !== null && (
                 <div
                     className={prevClasses}

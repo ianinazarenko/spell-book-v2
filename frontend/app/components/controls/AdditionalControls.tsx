@@ -1,4 +1,5 @@
 import { RiDeleteBinLine, RiHistoryLine, RiSaveLine } from '@remixicon/react';
+import clsx from 'clsx';
 
 import buttonStyles from '@/app/components/ControlButton.module.css';
 import CopyButton from '@/app/components/CopyButton';
@@ -34,7 +35,7 @@ export default function AdditionalControls({
     return (
         <div className={s.additionalControls}>
             <button
-                className={`${buttonStyles.button} ${buttonStyles.buttonSecondary}`}
+                className={clsx(buttonStyles.button, buttonStyles.buttonSecondary)}
                 disabled={isSaveDisabled}
                 onClick={onSave}
             >
@@ -46,7 +47,7 @@ export default function AdditionalControls({
             </button>
 
             <button
-                className={`${buttonStyles.button} ${buttonStyles.buttonSecondary}`}
+                className={clsx(buttonStyles.button, buttonStyles.buttonSecondary)}
                 disabled={isRestoreDisabled}
                 onClick={onRestore}
             >
@@ -63,7 +64,7 @@ export default function AdditionalControls({
             />
 
             <button
-                className={`${buttonStyles.button} ${buttonStyles.buttonDanger}`}
+                className={clsx(buttonStyles.button, buttonStyles.buttonDanger)}
                 disabled={isClearDisabled}
                 onClick={onClear}
             >

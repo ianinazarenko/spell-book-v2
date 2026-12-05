@@ -1,4 +1,5 @@
 import { RiCloseLine } from '@remixicon/react';
+import clsx from 'clsx';
 import React from 'react';
 
 import buttonStyles from '../ControlButton.module.css';
@@ -27,7 +28,7 @@ export default function TheModal({
     }
 
     return (
-        <div className={`${s.wrapper} ${open ? s._opening : s._closing}`}>
+        <div className={clsx(s.wrapper, open ? s._opening : s._closing)}>
             <div
                 className={s.overlay}
                 onAnimationEnd={onAnimationEnd}
@@ -36,7 +37,7 @@ export default function TheModal({
             <div className={s.content}>
                 <div className={s.header}>
                     <button
-                        className={`${buttonStyles.roundButton} ${buttonStyles.roundButtonPrimary}`}
+                        className={clsx(buttonStyles.roundButton, buttonStyles.roundButtonPrimary)}
                         onClick={handleClose}
                     >
                         <RiCloseLine
